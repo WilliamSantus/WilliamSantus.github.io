@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Santus | Clinical Assistant Professor, UIC</title>
+  <style>
+    :root {
+      --uic-navy: #001E62;
+      --uic-red: #D50032;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --bg-page: #f8f9fa;
+      --bg-card: #ffffff;
+      --border: #e2e6ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 0;
+    }
+
+    .site-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--uic-navy);
+    }
+
+    .site-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--uic-navy);
+    }
+
+    .tab-btn.active {
+      color: var(--uic-navy);
+      border-bottom-color: var(--uic-red);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      animation: fadeIn 0.2s ease-in;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home / Bio Layout */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #e9ecef;
+      border: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--uic-navy);
+      border: 1px solid var(--uic-navy);
+      padding: 0.35rem 0.8rem;
+      border-radius: 5px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .social-links a:hover {
+      background-color: var(--uic-navy);
+      color: #ffffff;
+    }
+
+    /* Typography & Cards */
+    h2 {
+      font-size: 1.4rem;
+      color: var(--uic-navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-top: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    .item-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-list {
+      list-style: none;
+    }
+
+    .pub-list li {
+      margin-bottom: 1.1rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--border);
+    }
+
+    .pub-list a {
+      color: var(--uic-red);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .pub-list a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 1.5rem;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 650px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .profile-photo {
+        margin: 0 auto;
+      }
+      .social-links {
+        justify-content: center;
+      }
+      .tab-panel {
+        padding: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="site-title">William Santus</div>
+      <div class="site-subtitle">Clinical Assistant Professor | University of Illinois Chicago (UIC)</div>
+      <nav role="tablist" aria-label="Main Navigation">
+        <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true">Home</button>
+        <button class="tab-btn" data-tab="teaching" role="tab" aria-selected="false">Teaching</button>
+        <button class="tab-btn" data-tab="research" role="tab" aria-selected="false">Research</button>
+        <button class="tab-btn" data-tab="publications" role="tab" aria-selected="false">Publications</button>
+        <button class="tab-btn" data-tab="cv" role="tab" aria-selected="false">CV</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="home" class="tab-panel active" role="tabpanel">
+      <div class="profile-grid">
+        <!-- Upload a headshot named profile.jpg to your GitHub repo to display it here -->
+        <img src="profile.jpg" alt="William Santus" class="profile-photo" onerror="this.style.display='none'" />
+        <div>
+          <h2>About Me</h2>
+          <p>
+            Welcome. I am a Clinical Assistant Professor at the University of Illinois Chicago (UIC).
+            My work bridges clinical education, applied scholarship, and student mentorship.
+          </p>
+          <p>
+            Use the tabs above to explore my current courses, ongoing research and clinical initiatives,
+            selected publications, and curriculum vitae.
+          </p>
+          <div class="social-links">
+            <a href="mailto:your-email@uic.edu">Email</a>
+            <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING TAB -->
+    <section id="teaching" class="tab-panel" role="tabpanel">
+      <h2>Teaching &amp; Mentorship</h2>
+      <p>
+        Add a brief statement on your teaching philosophy, clinical supervision approach,
+        or curriculum innovations here.
+      </p>
+
+      <div class="item-block">
+        <h3>Course Number &amp; Title (e.g., XYZ 401: Clinical Foundations)</h3>
+        <div class="meta">University of Illinois Chicago | Fall &amp; Spring Semesters</div>
+        <p>Brief description of the course, student level, and key learning outcomes.</p>
+      </div>
+
+      <div class="item-block">
+        <h3>Course Number &amp; Title (e.g., XYZ 510: Advanced Seminar)</h3>
+        <div class="meta">University of Illinois Chicago | Spring Semester</div>
+        <p>Brief description of the course or clinical practicum.</p>
+      </div>
+    </section>
+
+    <!-- RESEARCH TAB -->
+    <section id="research" class="tab-panel" role="tabpanel">
+      <h2>Research &amp; Scholarship</h2>
+      <p>
+        Summarize your primary research themes, clinical quality improvement (QI) projects,
+        or collaborative grants here.
+      </p>
+
+      <div class="item-block">
+        <h3>Project Area 1</h3>
+        <div class="meta">Role: Principal Investigator / Co-Investigator | Status: Ongoing</div>
+        <p>Short overview of the project's goals, methods, and clinical or educational impact.</p>
+      </div>
+
+      <div class="item-block">
+        <h3>Project Area 2</h3>
+        <div class="meta">Role: Collaborator | Status: Active</div>
+        <p>Short overview of the project and any key collaborators or funding sources.</p>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS TAB -->
+    <section id="publications" class="tab-panel" role="tabpanel">
+      <h2>Selected Publications</h2>
+      <ul class="pub-list">
+        <li>
+          <strong>Santus, W.</strong>, Coauthor, A., &amp; Coauthor, B. (2025).
+          <em>Title of your recent peer-reviewed article.</em> Journal Name, 12(3), 45–58.
+          <a href="https://doi.org/" target="_blank" rel="noopener">[DOI]</a>
+        </li>
+        <li>
+          Coauthor, A., &amp; <strong>Santus, W.</strong> (2024).
+          <em>Title of another publication or book chapter.</em> Journal Name, 8(1), 10–22.
+          <a href="https://doi.org/" target="_blank" rel="noopener">[DOI]</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CV TAB -->
+    <section id="cv" class="tab-panel" role="tabpanel">
+      <h2>Curriculum Vitae</h2>
+      <p>
+        You can download a complete copy of my CV below.
+      </p>
+      <!-- Upload a file named cv.pdf to your GitHub repo so this button works -->
+      <div class="social-links">
+        <a href="cv.pdf" target="_blank" rel="noopener">Download Full CV (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> William Santus | University of Illinois Chicago
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabId) {
+      buttons.forEach(btn => {
+        const isMatch = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch);
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        activateTab(tabId);
+        history.replaceState(null, '', '#' + tabId);
+      });
+    });
+
+    // Support direct links like yoursite.github.io/#publications
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash && document.getElementById(initialHash)) {
+      activateTab(initialHash);
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
