@@ -293,7 +293,64 @@
       fill: currentColor;
       flex-shrink: 0;
     }
+/* Interactive Tools Layout */
+    .tool-hub {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--uic-navy);
+      border-radius: 6px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
 
+    .tool-hub h3 {
+      margin-top: 0;
+      color: var(--uic-navy);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--uic-navy);
+      border-radius: 6px;
+      padding: 1.15rem;
+      background-color: var(--bg-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 30, 98, 0.08);
+      border-top-color: var(--uic-red);
+    }
+
+    .tool-card h3 {
+      margin-top: 0;
+      font-size: 1.05rem;
+      color: var(--uic-navy);
+    }
+
+    .tool-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--uic-red);
+      text-decoration: none;
+    }
+
+    .tool-link:hover {
+      text-decoration: underline;
+    }
+    
     /* Mobile Adjustments */
     @media (max-width: 650px) {
       .profile-grid {
@@ -323,6 +380,7 @@
         <button class="tab-btn" data-tab="teaching" role="tab" aria-selected="false">Teaching</button>
         <button class="tab-btn" data-tab="research" role="tab" aria-selected="false">Research</button>
         <button class="tab-btn" data-tab="publications" role="tab" aria-selected="false">Publications</button>
+        <button class="tab-btn" data-tab="tools" role="tab" aria-selected="false">Interactive Tools</button>
       </nav>
     </div>
   </header>
@@ -518,6 +576,48 @@
       </div>
     </div>
   </section>
+    
+    <!-- INTERACTIVE TOOLS TAB -->
+    <section id="tools" class="tab-panel" role="tabpanel">
+      <h2>Open Educational Resources</h2>
+      <p>
+        Freely accessible, browser-based tools designed to help students visualize immune pathways, test clinical reasoning, and explore host-pathogen interactions.
+      </p>
+
+      <div class="tool-hub">
+        <h3>Immunology Map (Main Portal)</h3>
+        <p>
+          An interactive visual overview of the immune system connecting innate and adaptive immunity, cellular players, and key signaling pathways.
+        </p>
+        <a href="https://immunologymap.github.io/" target="_blank" rel="noopener" class="tool-link">Launch Immunology Map &rarr;</a>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div>
+            <h3>Immunology Simulator</h3>
+            <p>Interactive simulations allowing students to manipulate immune parameters and observe dynamic system responses.</p>
+          </div>
+          <a href="https://immunologymap.github.io/simulator/" target="_blank" rel="noopener" class="tool-link">Open Simulator &rarr;</a>
+        </div>
+
+        <div class="tool-card">
+          <div>
+            <h3>Clinical Case Studies</h3>
+            <p>Interactive diagnostic scenarios guiding students through patient history, lab findings, and immunological mechanisms.</p>
+          </div>
+          <a href="https://immunologymap.github.io/casestudy/" target="_blank" rel="noopener" class="tool-link">Explore Case Studies &rarr;</a>
+        </div>
+
+        <div class="tool-card">
+          <div>
+            <h3>Immune Response Explorer</h3>
+            <p>Step-by-step walkthroughs of coordinated immune responses against diverse pathogens and clinical challenges.</p>
+          </div>
+          <a href="https://immunologymap.github.io/immuneresponse/" target="_blank" rel="noopener" class="tool-link">Launch Explorer &rarr;</a>
+        </div>
+      </div>
+    </section>    
   </main>
 
   <footer>
