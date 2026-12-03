@@ -31,6 +31,7 @@
     /* Header & Navigation */
     header {
       background-color: var(--bg-card);
+      border-top: 4px solid var(--uic-red);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -90,12 +91,13 @@
       padding: 0 1.5rem 3rem;
     }
 
-    .tab-panel {
+   .tab-panel {
       display: none;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
       animation: fadeIn 0.2s ease-in;
     }
 
@@ -191,8 +193,16 @@
     .pub-list li,
     .pub-item {
       margin-bottom: 1.1rem;
-      padding-left: 1rem;
+      padding: 0.45rem 0.75rem 0.45rem 1rem;
       border-left: 3px solid var(--border);
+      border-radius: 0 6px 6px 0;
+      transition: background-color 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .pub-list li:hover,
+    .pub-item:hover {
+      background-color: #f8fafc;
+      border-left-color: var(--uic-red);
     }
 
     .pub-list a {
@@ -312,10 +322,9 @@
     </section>
 
     <!-- PUBLICATIONS TAB -->
-   <section id="publications" class="tab-content">
+   <section id="publications" class="tab-panel" role="tabpanel">
     <h2>Publications</h2>
-    <p style="margin-bottom: 1.5rem;">Selected peer-reviewed publications. Full list available on <a href="https://scholar.google.com/citations?user=o1d57I4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-
+    
     <div class="pub-list">
       <div class="pub-item">
         Jaswal, K., Todd, O. A., Flores Audelo, L., ... <strong>Santus, W.</strong>, ... Behnsen, J. (2025).
