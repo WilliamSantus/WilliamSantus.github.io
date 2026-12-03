@@ -180,13 +180,37 @@
     }
 
     .item-block {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
+      padding: 0.65rem 0.9rem 0.65rem 1.1rem;
+      border-left: 3px solid var(--border);
+      border-radius: 0 6px 6px 0;
+      transition: background-color 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .item-block:hover {
+      background-color: #f8fafc;
+      border-left-color: var(--uic-red);
+    }
+
+    .item-block h3 {
+      margin-top: 0;
+    }
+
+    .item-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-meta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--uic-navy);
+      margin-bottom: 0.15rem;
     }
 
     .meta {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
     .pub-list {
