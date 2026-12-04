@@ -273,6 +273,57 @@
       text-decoration: underline;
     }
 
+    .pub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pub-toggle-group {
+      display: inline-flex;
+      gap: 0.4rem;
+    }
+
+    .pub-filter-btn {
+      background-color: #eef2f6;
+      color: var(--uic-navy);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .pub-filter-btn:hover {
+      border-color: var(--uic-navy);
+    }
+
+    .pub-filter-btn.active {
+      background-color: var(--uic-navy);
+      color: #ffffff;
+      border-color: var(--uic-navy);
+    }
+
+    .pub-scholar-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--uic-red);
+      text-decoration: none;
+    }
+
+    .pub-scholar-link:hover {
+      text-decoration: underline;
+    }
+
+    .pub-list.show-selected .extended-pub {
+      display: none;
+    }
+
     footer {
       background-color: var(--bg-card);
       border-top: 1px solid var(--border);
@@ -688,15 +739,23 @@
     <!-- PUBLICATIONS TAB -->
    <section id="publications" class="tab-panel" role="tabpanel">
     <h2>Publications</h2>
+
+    <div class="pub-controls">
+      <div class="pub-toggle-group" role="group" aria-label="Filter publications">
+        <button class="pub-filter-btn active" data-filter="selected">Selected Publications (4)</button>
+        <button class="pub-filter-btn" data-filter="all">All Publications (10)</button>
+      </div>
+      <a class="pub-scholar-link" href="https://scholar.google.com/citations?user=gb5Lrq4AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Full list on Google Scholar &rarr;</a>
+    </div>
     
-    <div class="pub-list">
+    <div class="pub-list show-selected">
       <div class="pub-item">
-        Jaswal, K., Todd, O. A., Flores Audelo, L., ... <strong>Santus, W.</strong>, ... Behnsen, J. (2025).
+        Jaswal, K., Todd, O. A., Flores Audelo, L., <strong>Santus, W.</strong>, ... Behnsen, J. (2025).
         <em>Commensal yeast promotes Salmonella Typhimurium virulence.</em>
         <span class="pub-journal">Nature</span>, 645(8082), 1002–1010. <a href="https://doi.org/10.1038/s41586-025-09415-y" target="_blank" rel="noopener">link</a>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item extended-pub">
         Gerner, R. R., Walker, G. T., ... <strong>Santus, W.</strong>, ... Raffatellu, M. (2025).
         <em>Commensal Escherichia coli colonization triggers Peyer's patch development.</em>
         <span class="pub-journal">bioRxiv</span>. <a href="https://doi.org/10.1101/2025.10.06.680803" target="_blank" rel="noopener">link</a>
@@ -708,19 +767,19 @@
         <span class="pub-journal">Nature Microbiology</span>, 7(12), 2025–2038. <a href="https://doi.org/10.1038/s41564-022-01267-w" target="_blank" rel="noopener">link</a>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item extended-pub">
         Devlin, J. R., <strong>Santus, W.</strong>, Mendez, J., Peng, W., Yu, A., Wang, J., ... Behnsen, J. (2022).
         <em>Salmonella enterica serovar Typhimurium chitinases modulate the intestinal glycome and promote small intestinal invasion.</em>
         <span class="pub-journal">PLOS Pathogens</span>, 18(4), e1010167. <a href="https://doi.org/10.1371/journal.ppat.1010167" target="_blank" rel="noopener">link</a>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item extended-pub">
         Behnsen, J., Zhi, H., Aron, A. T., Subramanian, V., <strong>Santus, W.</strong>, Lee, M. H., ... Raffatellu, M. (2021).
         <em>Siderophore-mediated zinc acquisition enhances enterobacterial colonization of the inflamed gut.</em>
         <span class="pub-journal">Nature Communications</span>, 12(1), 7016. <a href="https://doi.org/10.1038/s41467-021-27297-2" target="_blank" rel="noopener">link</a>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item extended-pub">
         Kiani, D., <strong>Santus, W.</strong>, Kiernan, K. A., & Behnsen, J. (2021).
         <em>Proteus mirabilis employs a contact-dependent killing system against competing Enterobacteriaceae.</em>
         <span class="pub-journal">mSphere</span>, 6(4), e00321-21. <a href="https://doi.org/10.1128/msphere.00321-21" target="_blank" rel="noopener">link</a>
@@ -732,13 +791,13 @@
         <span class="pub-journal">Infection and Immunity</span>, 89(4), e00648-20. <a href="https://doi.org/10.1128/iai.00648-20" target="_blank" rel="noopener">link</a>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item extended-pub">
         <strong>Santus, W.</strong>, Mingozzi, F., Vai, M., Granucci, F., & Zanoni, I. (2018).
         <em>Deep dermal injection as a model of Candida albicans skin infection for histological analyses.</em>
         <span class="pub-journal">Journal of Visualized Experiments (JoVE)</span>, e57574. <a href="https://doi.org/10.3791/57574" target="_blank" rel="noopener">link</a>
       </div>
 
-      <div class="pub-item">
+      <div class="pub-item extended-pub">
         Rusconi, M., Gerardi, F., <strong>Santus, W.</strong>, Lizio, A., Sansone, V. A., Lunetta, C., ... Granucci, F. (2017).
         <em>Inflammatory role of dendritic cells in Amyotrophic Lateral Sclerosis revealed by an analysis of patients' peripheral blood.</em>
         <span class="pub-journal">Scientific Reports</span>, 7(1), 7853. <a href="https://doi.org/10.1038/s41598-017-08233-1" target="_blank" rel="noopener">link</a>
@@ -873,7 +932,17 @@
     if (initialHash && document.getElementById(initialHash)) {
       activateTab(initialHash);
     }
-    
+    // Publications filter toggle (Selected vs. All)
+    const pubFilterBtns = document.querySelectorAll('.pub-filter-btn');
+    const pubList = document.querySelector('.pub-list');
+
+    pubFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pubFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pubList.classList.toggle('show-selected', btn.dataset.filter === 'selected');
+      });
+    });
   </script>
 
 </body>
