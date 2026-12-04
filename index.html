@@ -9,13 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --uic-navy: #001E62;
-      --uic-red: #D50032;
-      --text-main: #222222;
-      --text-muted: #555555;
-      --bg-page: #eef2f6;
-      --bg-card: #ffffff;
-      --border: #d8e0e8;
+     :root {
+      --uic-navy: #1E293B;
+      --uic-red: #B91C1C;
+      --text-main: #475569;
+      --text-muted: #64748B;
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --border: #E5E4DF;
       --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
@@ -35,6 +36,8 @@
       line-height: 1.65;
       color: var(--text-main);
       background-color: var(--bg-page);
+      background-image: radial-gradient(#DEDCD6 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
     }
 
     button {
@@ -187,7 +190,7 @@
 
     h3 {
       font-size: 1.1rem;
-      color: var(--text-main);
+      color: var(--uic-navy);
       margin-top: 1.25rem;
       margin-bottom: 0.35rem;
     }
@@ -206,7 +209,7 @@
     }
 
     .item-block:hover {
-      background-color: #f8fafc;
+      background-color: #F5F4F0;
       border-left-color: var(--uic-red);
     }
 
@@ -275,7 +278,7 @@
 
     .pub-list li:hover,
     .pub-item:hover {
-      background-color: #f8fafc;
+      background-color: #F5F4F0;
       border-left-color: var(--uic-red);
     }
 
@@ -304,7 +307,7 @@
     }
 
     .pub-filter-btn {
-      background-color: #eef2f6;
+      background-color: #F3F2EC;
       color: var(--uic-navy);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -393,7 +396,7 @@
     }
 /* Interactive Tools Layout */
     .tool-hub {
-      background-color: #f8fafc;
+      background-color: #F5F4F0;
       border: 1px solid var(--border);
       border-left: 4px solid var(--uic-navy);
       border-radius: 6px;
@@ -487,7 +490,7 @@
       font-weight: 600;
       padding: 0.15rem 0.55rem;
       border-radius: 999px;
-      background-color: #eef2f6;
+      background-color: #F3F2EC;
       color: var(--uic-navy);
       border: 1px solid var(--border);
     }
@@ -519,7 +522,7 @@
       display: inline-block;
       font-size: 0.8rem;
       color: var(--uic-navy);
-      background-color: #eef2f6;
+      background-color: #F3F2EC;
       border-radius: 4px;
       padding: 0.25rem 0.55rem;
       margin-bottom: 0.65rem;
@@ -527,7 +530,7 @@
 
     /* BIOS 391 Inquiry Callout Box */
     .inquiry-box {
-      background-color: #f8fafc;
+      background-color: #F5F4F0;
       border: 1px solid var(--border);
       border-left: 4px solid var(--uic-red);
       border-radius: 6px;
@@ -766,8 +769,8 @@
 
     <div class="pub-controls">
       <div class="pub-toggle-group" role="group" aria-label="Filter publications">
-        <button class="pub-filter-btn active" data-filter="selected">Selected Publications (4)</button>
-        <button class="pub-filter-btn" data-filter="all">All Publications (10)</button>
+        <button class="pub-filter-btn active" data-filter="selected">Selected Publications</button>
+        <button class="pub-filter-btn" data-filter="all">All Publications</button>
       </div>
     </div>
     
