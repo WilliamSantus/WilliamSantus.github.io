@@ -381,7 +381,115 @@
     .tool-link:hover {
       text-decoration: underline;
     }
-    
+    /* Course Cards & Term Pills */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .course-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--uic-navy);
+      border-radius: 6px;
+      padding: 1.15rem 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 30, 98, 0.08);
+      border-left-color: var(--uic-red);
+    }
+
+    .course-card h3 {
+      margin-top: 0;
+      color: var(--uic-navy);
+    }
+
+    .term-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.45rem 0 0.75rem;
+    }
+
+    .term-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background-color: #eef2f6;
+      color: var(--uic-navy);
+      border: 1px solid var(--border);
+    }
+
+    /* OER Tool Icons & "Best For" Tags */
+    .tool-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-header h3 {
+      margin: 0;
+    }
+
+    .tool-icon {
+      width: 22px;
+      height: 22px;
+      stroke: var(--uic-red);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--uic-navy);
+      background-color: #eef2f6;
+      border-radius: 4px;
+      padding: 0.25rem 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* BIOS 391 Inquiry Callout Box */
+    .inquiry-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--uic-red);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .inquiry-box h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--uic-navy);
+    }
+
+    .inquiry-btn {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.45rem 0.95rem;
+      background-color: var(--uic-navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 5px;
+      transition: background-color 0.2s ease;
+    }
+
+    .inquiry-btn:hover {
+      background-color: var(--uic-red);
+    }
     /* Mobile Adjustments */
     @media (max-width: 650px) {
       .profile-grid {
@@ -439,44 +547,51 @@
 
     <!-- TEACHING TAB -->
    <section id="teaching" class="tab-panel" role="tabpanel">
-      <h2>Courses taught</h2>
+      <h2>Courses Taught</h2>
 
-      <div class="item-block">
-        <h3>Cellular Biology Laboratory (BIOS 312)</h3>
-        <div class="item-meta">Course Coordinator</div>
-        <div class="meta">University of Illinois Chicago | Offered Fall, Spring &amp; Summer Semesters</div>
-        <p>Laboratory training in advanced cell biology methods used in research and clinical settings. Microscopy, 
-          protein extraction and quantification, immunoassays, cell culture, experimental design, data analysis and 
-          scientific writing are emphasized.</p>
-      </div>
+      <div class="course-grid">
+        <div class="course-card">
+          <h3>Cellular Biology Laboratory (BIOS 312)</h3>
+          <div class="item-meta">Course Coordinator &bull; UIC</div>
+          <div class="term-badges">
+            <span class="term-pill">Fall</span>
+            <span class="term-pill">Spring</span>
+            <span class="term-pill">Summer</span>
+          </div>
+          <p>Laboratory training in advanced cell biology methods used in research and clinical settings. Microscopy, protein extraction and quantification, immunoassays, cell culture, experimental design, data analysis and scientific writing are emphasized.</p>
+        </div>
 
-      <div class="item-block">
-        <h3>Immunology (BIOS 355)</h3>
-        <div class="item-meta">Course Instructor</div>
-        <div class="meta">University of Illinois Chicago | Offered Fall &amp; Spring Semesters</div>
-        <p>This lecture course covers key aspects of the immune response. Starting from the complement system and 
-          antimicrobial peptides, innate immune cells, and adaptive immune cells, the course then tackles more 
-          advanced aspects such as transplantations, vaccination, allergies, autoimmune disorders, mouse models, and more.</p>
+        <div class="course-card">
+          <h3>Immunology (BIOS 355)</h3>
+          <div class="item-meta">Course Instructor &bull; UIC</div>
+          <div class="term-badges">
+            <span class="term-pill">Fall</span>
+            <span class="term-pill">Spring</span>
+          </div>
+          <p>This lecture course covers key aspects of the immune response. Starting from the complement system and antimicrobial peptides, innate immune cells, and adaptive immune cells, the course then tackles more advanced aspects such as transplantations, vaccination, allergies, autoimmune disorders, mouse models, and more.</p>
+        </div>
+
+        <div class="course-card">
+          <h3>Microbiology Laboratory (BIOS 351)</h3>
+          <div class="item-meta">Course Coordinator &bull; UIC</div>
+          <div class="term-badges">
+            <span class="term-pill">Summer</span>
+          </div>
+          <p>Laboratory experience with aseptic and pure culture techniques; staining and microscopy of microorganisms; identification of unknown bacteria; control of microbial growth; antibiotics; medical microbiology.</p>
+        </div>
+
+        <div class="course-card">
+          <h3>Independent Study &mdash; Immunology (BIOS 391)</h3>
+          <div class="item-meta">Course Instructor &bull; UIC</div>
+          <div class="term-badges">
+            <span class="term-pill">Fall</span>
+            <span class="term-pill">Spring</span>
+          </div>
+          <p>In this course, structured as a journal club, students are tasked to read, analyze, present, and discuss recently published research manuscripts on several immunological topics such as allergies, tumor immunology, vaccines, neuroinflammation, microbiome, and more.</p>
+        </div>
       </div>
+    </section>
     
-    <div class="item-block">
-        <h3>Microbiology Laboratory (BIOS 351)</h3>
-        <div class="item-meta">Course Coordinator</div>
-        <div class="meta">University of Illinois Chicago | Offered Summer Semester</div>
-        <p>Laboratory experience with aseptic and pure culture techniques; staining and microscopy of microorganisms; 
-          identification of unknown bacteria; control of microbial growth; antibiotics; medical microbiology.</p>
-      </div>
-    
-    <div class="item-block">
-        <h3>Independent study - Immunology (BIOS 391)</h3>
-        <div class="item-meta">Course Instructor</div>
-        <div class="meta">University of Illinois Chicago | Offered Fall &amp; Spring Semesters</div>
-        <p>In this course, structured as a journal club, students are tasked to read, analyze, present, 
-          and discuss recently published research manuscripts on several immunological topics such as allergies, 
-          tumor immunology, vaccines, neuroinflammation, microbiome, and more.</p>
-      </div>
-  </section>
-
     <!-- RESEARCH TAB -->
     <section id="research" class="tab-panel" role="tabpanel">
       <h2>Undergraduate Research Opportunity</h2>
@@ -484,8 +599,13 @@
         As teaching professor, I oversee independent studies and small research projects mostly focused on literature review, 
         analysis, or research that does not involve direct lab work. The best way to conduct research with me is through a 
         BIOS 391 independent study (<a href="https://bios.uic.edu/academics/undergraduate-studies/bios-391-independent-study/" target="_blank" rel="noopener">link</a>). 
-        Please reach out to me if you would like to discuss potential projects.
-      </p>
+        <div class="inquiry-box">
+        <h3>Prospective Students / BIOS 391 Inquiries</h3>
+        <p style="margin-bottom: 0.6rem;">
+          Interested in a literature review or case study project? Send an email with your year/major, the semester you plan to enroll, and 1&ndash;2 immunology or microbiology topics that interest you.
+        </p>
+        <a class="inquiry-btn" href="mailto:wsantus@uic.edu?subject=BIOS%20391%20Independent%20Study%20Inquiry">Email Dr. Santus &rarr;</a>
+      </div>
 
       <p style="margin-top: 1.5rem; font-weight: 600; color: var(--uic-navy);">
         Below are BIOS 391 projects underway or recently completed:
@@ -640,9 +760,20 @@
       </p>
 
       <div class="tool-hub">
-        <h3>Immunology Map (Main Portal)</h3>
+        <div class="tool-header">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="18" cy="6" r="3"></circle>
+            <circle cx="12" cy="18" r="3"></circle>
+            <line x1="8.5" y1="7.5" x2="10.5" y2="15.5"></line>
+            <line x1="15.5" y1="7.5" x2="13.5" y2="15.5"></line>
+            <line x1="9" y1="6" x2="15" y2="6"></line>
+          </svg>
+          <h3>Immunology Map (Main Portal)</h3>
+        </div>
+        <div class="tool-tag"><strong>Best for:</strong> visualizing how cells, cytokines, and pathways connect</div>
         <p>
-          An interactive visual overview of the immune system connecting cells, genes, cytokines, PRRs, pathogens and more. It was designed as a tool to view how everything in immunology in interconnected.
+          An interactive visual overview of the immune system connecting cells, genes, cytokines, PRRs, pathogens and more. It was designed as a tool to view how everything in immunology is interconnected.
         </p>
         <a href="https://immunologymap.github.io/" target="_blank" rel="noopener" class="tool-link">Launch Immunology Map &rarr;</a>
       </div>
@@ -650,7 +781,13 @@
       <div class="tool-grid">
         <div class="tool-card">
           <div>
-            <h3>Immunology Simulator</h3>
+            <div class="tool-header">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <h3>Immunology Simulator</h3>
+            </div>
+            <div class="tool-tag"><strong>Best for:</strong> practicing infection clearance step-by-step</div>
             <p>Interactive game in which you are tasked to clear an infection by activating different cells and immune responses.</p>
           </div>
           <a href="https://immunologymap.github.io/simulator/" target="_blank" rel="noopener" class="tool-link">Open Simulator &rarr;</a>
@@ -658,15 +795,30 @@
 
         <div class="tool-card">
           <div>
-            <h3>Clinical Case Studies</h3>
-            <p>Interactive diagnostic scenariosin which you are tasked to describe the outcomes of a particular gene mutation or identify the gene mutation based on symptoms and clinical data.</p>
+            <div class="tool-header">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                <line x1="9" y1="12" x2="15" y2="12"></line>
+                <line x1="9" y1="16" x2="13" y2="16"></line>
+              </svg>
+              <h3>Clinical Case Studies</h3>
+            </div>
+            <div class="tool-tag"><strong>Best for:</strong> gene-to-phenotype clinical diagnosis</div>
+            <p>Interactive diagnostic scenarios in which you are tasked to describe the outcomes of a particular gene mutation or identify the gene mutation based on symptoms and clinical data.</p>
           </div>
           <a href="https://immunologymap.github.io/casestudy/" target="_blank" rel="noopener" class="tool-link">Explore Case Studies &rarr;</a>
         </div>
 
         <div class="tool-card">
           <div>
-            <h3>Immune Response Explorer</h3>
+            <div class="tool-header">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <h3>Immune Response Explorer</h3>
+            </div>
+            <div class="tool-tag"><strong>Best for:</strong> matching PRRs, cells, and cytokines to pathogens</div>
             <p>Interactive game in which you are tasked to deploy PRRs, cells, and cytokines needed to engage and clear an infection.</p>
           </div>
           <a href="https://immunologymap.github.io/immuneresponse/" target="_blank" rel="noopener" class="tool-link">Launch Explorer &rarr;</a>
