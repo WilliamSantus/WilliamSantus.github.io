@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>William Santus | Clinical Assistant Professor, UIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --uic-navy: #001E62;
@@ -13,6 +16,9 @@
       --bg-page: #eef2f6;
       --bg-card: #ffffff;
       --border: #d8e0e8;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     * {
@@ -24,12 +30,16 @@
       scroll-behavior: smooth;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-body);
+      font-size: 16px;
       line-height: 1.65;
       color: var(--text-main);
       background-color: var(--bg-page);
     }
 
+    button {
+      font-family: var(--font-body);
+    }
     /* Header & Navigation */
     header {
       background-color: var(--bg-card);
@@ -162,8 +172,13 @@
     }
 
     /* Typography & Cards */
+   .site-title, h2, h3 {
+      font-family: var(--font-heading);
+      letter-spacing: -0.015em;
+    }
+
     h2 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       color: var(--uic-navy);
       margin-bottom: 1rem;
       padding-bottom: 0.4rem;
@@ -179,6 +194,7 @@
 
     p {
       margin-bottom: 0.9rem;
+      max-width: 68ch;
     }
 
     .item-block {
@@ -541,6 +557,14 @@
     .inquiry-btn:hover {
       background-color: var(--uic-red);
     }
+    /* Monospace Metadata Styling */
+    .badge,
+    .term-pill,
+    .project-badges .item-meta {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
     /* Mobile Adjustments */
     @media (max-width: 650px) {
       .profile-grid {
@@ -745,7 +769,6 @@
         <button class="pub-filter-btn active" data-filter="selected">Selected Publications (4)</button>
         <button class="pub-filter-btn" data-filter="all">All Publications (10)</button>
       </div>
-      <a class="pub-scholar-link" href="https://scholar.google.com/citations?user=gb5Lrq4AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Full list on Google Scholar &rarr;</a>
     </div>
     
     <div class="pub-list show-selected">
