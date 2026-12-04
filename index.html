@@ -565,6 +565,72 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
+
+    /* Home Quick Highlights Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--uic-navy);
+      border-radius: 6px;
+      padding: 1.15rem;
+      color: var(--text-main);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--bg-card);
+      box-shadow: 0 4px 12px rgba(0, 30, 98, 0.08);
+      border-top-color: var(--uic-red);
+    }
+
+    .highlight-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--uic-red);
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--uic-navy);
+    }
+
+    .highlight-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .highlight-cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--uic-navy);
+    }
+
+    .highlight-card:hover .highlight-cta {
+      color: var(--uic-red);
+      text-decoration: underline;
+    }
+    
     /* Mobile Adjustments */
     @media (max-width: 650px) {
       .profile-grid {
@@ -617,6 +683,34 @@
             <a href="#tools" onclick="activateTab('tools'); return false;">Immunology Tools &rarr;</a>
           </div>
         </div>
+      </div>
+      <div class="highlights-grid">
+        <a href="#teaching" class="highlight-card" onclick="activateTab('teaching'); return false;">
+          <div>
+            <div class="highlight-kicker">4 UIC Courses</div>
+            <h3>Teaching</h3>
+            <p>Undergraduate lecture, lab, and journal club courses in immunology, cell biology, and microbiology.</p>
+          </div>
+          <span class="highlight-cta">View courses &rarr;</span>
+        </a>
+
+        <a href="#tools" class="highlight-card" onclick="activateTab('tools'); return false;">
+          <div>
+            <div class="highlight-kicker">4 Interactive OER Apps</div>
+            <h3>Open Immunology Tools</h3>
+            <p>Free visual maps, simulators, and diagnostic case studies built for BIOS 355 students.</p>
+          </div>
+          <span class="highlight-cta">Explore tools &rarr;</span>
+        </a>
+
+        <a href="#research" class="highlight-card" onclick="activateTab('research'); return false;">
+          <div>
+            <div class="highlight-kicker">BIOS 391 Projects</div>
+            <h3>Undergraduate Research</h3>
+            <p>Literature reviews, historical analyses, and clinical case studies mentored at UIC.</p>
+          </div>
+          <span class="highlight-cta">See opportunities &rarr;</span>
+        </a>
       </div>
     </section>
 
