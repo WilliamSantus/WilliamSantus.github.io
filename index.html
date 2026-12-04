@@ -20,7 +20,9 @@
       margin: 0;
       padding: 0;
     }
-
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
@@ -212,7 +214,36 @@
       color: var(--text-muted);
       margin-bottom: 0.45rem;
     }
+.project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
 
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-upcoming {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-completed {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-theme {
+      background-color: #e2e8f0;
+      color: var(--uic-navy);
+    }
     .pub-list {
       list-style: none;
     }
@@ -378,9 +409,9 @@
       <nav role="tablist" aria-label="Main Navigation">
         <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true">Home</button>
         <button class="tab-btn" data-tab="teaching" role="tab" aria-selected="false">Teaching</button>
+        <button class="tab-btn" data-tab="tools" role="tab" aria-selected="false">Interactive Tools</button>
         <button class="tab-btn" data-tab="research" role="tab" aria-selected="false">Research</button>
         <button class="tab-btn" data-tab="publications" role="tab" aria-selected="false">Publications</button>
-        <button class="tab-btn" data-tab="tools" role="tab" aria-selected="false">Interactive Tools</button>
       </nav>
     </div>
   </header>
@@ -400,6 +431,7 @@
           </p>
           <div class="social-links">
             <a href="https://scholar.google.com/citations?user=gb5Lrq4AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="#tools" onclick="activateTab('tools'); return false;">Immunology Tools &rarr;</a>
           </div>
         </div>
       </div>
@@ -460,41 +492,60 @@
       </p>
 
       <div class="item-block">
-        <div class="item-meta">2027</div>
+        <div class="project-badges">
+          <span class="item-meta">2027</span>
+          <span class="badge badge-upcoming">Upcoming / In Progress</span>
+          <span class="badge badge-theme">Historical Analysis</span>
+        </div>
         <h3>Medical treatments in the XVI century</h3>
         <p>
           This project will analyze a medical book published in 1578 and compare the treatment and medical knowledge of the XVI century 
-      with today's knowledge</em>.
+          with today's knowledge.
         </p>
       </div>
 
       <div class="item-block">
-        <div class="item-meta">2027</div>
+        <div class="project-badges">
+          <span class="item-meta">2027</span>
+          <span class="badge badge-upcoming">Upcoming / In Progress</span>
+          <span class="badge badge-theme">Literature Review</span>
+        </div>
         <h3>Pancreatic islet transplantation as treatment for type I diabetes</h3>
         <p>
           This project is an in depth literature review of the past and current treatments for type I diabetes with a particular focus
-          on the pancreatic islet transplantation</em>.
+          on the pancreatic islet transplantation.
         </p>
       </div>
 
       <div class="item-block">
-        <div class="item-meta">2027</div>
+        <div class="project-badges">
+          <span class="item-meta">2027</span>
+          <span class="badge badge-upcoming">Upcoming / In Progress</span>
+          <span class="badge badge-theme">Literature Review</span>
+        </div>
         <h3>Mucosal vaccines: mechanism of action, efficacy, and future directions</h3>
         <p>
-          This project is a literature review on mucosal vaccines and their application in preventing respiratory viruses infections</em>.
+          This project is a literature review on mucosal vaccines and their application in preventing respiratory viruses infections.
         </p>
       </div>
       
       <div class="item-block">
-        <div class="item-meta">2026</div>
+        <div class="project-badges">
+          <span class="item-meta">2026</span>
+          <span class="badge badge-completed">Under Revision</span>
+          <span class="badge badge-theme">Clinical Case Study</span>
+        </div>
         <h3>Case study: The Illusion of Resolution: Delayed Diagnosis of Polyendocrine Metabolic Ovarian Syndrome Following Prolonged Symptom-Based Hormonal Management</h3>
-        <p>
           This case study analyzed the medical history of a real patient diagnosed with Polyendocrine Metabolic Ovarian Syndrome. The case study was then published in <em>FIRE: UIC Undergraduate Research Journal</em>.
         </p>
       </div>
       
       <div class="item-block">
-        <div class="item-meta">2026</div>
+        <div class="project-badges">
+          <span class="item-meta">2026</span>
+          <span class="badge badge-completed">Completed</span>
+          <span class="badge badge-theme">Educational Case Study</span>
+        </div>
         <h3>Case study: Persistent Enteric Infection Revealing Impaired Mucosal Immune Defense.</h3>
         <p>
           A case study was developed on a made-up patient with Selective IgA deficiency and included look-alike medical data, as well as educational questions.
@@ -502,7 +553,11 @@
       </div>
       
       <div class="item-block">
-        <div class="item-meta">2025</div>
+        <div class="project-badges">
+          <span class="item-meta">2025</span>
+          <span class="badge badge-completed">Completed</span>
+          <span class="badge badge-theme">Educational Case Study</span>
+        </div>
         <h3>Case study: Recurrent infection case study</h3>
         <p>
           A case study was developed on a made-up patient with Leukocyte Adhesion Deficiency and included look-alike medical data, as well as educational questions.
@@ -657,6 +712,7 @@
         const tabId = btn.dataset.tab;
         activateTab(tabId);
         history.replaceState(null, '', '#' + tabId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
