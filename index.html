@@ -528,6 +528,71 @@
       padding: 0.25rem 0.55rem;
       margin-bottom: 0.65rem;
     }
+    .tool-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--uic-navy);
+      background-color: #eef2f6;
+      border-radius: 4px;
+      padding: 0.25rem 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Tool Filter Bar & Scope Badges */
+    .tool-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .tool-filter-btn {
+      background-color: #eef2f6;
+      color: var(--uic-navy);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.38rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .tool-filter-btn:hover {
+      border-color: var(--uic-navy);
+    }
+
+    .tool-filter-btn.active {
+      background-color: var(--uic-navy);
+      color: #ffffff;
+      border-color: var(--uic-navy);
+    }
+
+    .badge-bios355 {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-bios312 {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-open {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .tool-anchor {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--uic-navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
 
     /* BIOS 391 Inquiry Callout Box */
     .inquiry-box {
@@ -840,12 +905,23 @@
     
     <!-- INTERACTIVE TOOLS TAB -->
     <section id="tools" class="tab-panel" role="tabpanel">
-      <h2>Open Educational Resources</h2>
+      <h2>Interactive Tools</h2>
       <p>
-        Open educational tools designed to help students studying immunology. The tools are open access and are based on the material covered in BIOS 355.
+        Open-access interactive simulators, diagnostic case studies, and lab utilities developed for BIOS 355 (Immunology), BIOS 312 (Cell Biology Lab), and broader undergraduate immunology courses.
       </p>
 
-      <div class="tool-hub">
+      <div class="tool-filter-bar" role="group" aria-label="Filter interactive tools by course">
+        <button class="tool-filter-btn active" data-course="all">All Tools</button>
+        <button class="tool-filter-btn" data-course="bios355">BIOS 355: Immunology</button>
+        <button class="tool-filter-btn" data-course="bios312">BIOS 312: Cell Bio Lab</button>
+        <button class="tool-filter-btn" data-course="open">Open Immunology</button>
+      </div>
+
+      <div class="tool-hub" data-courses="bios355 open">
+        <div class="project-badges">
+          <span class="badge badge-bios355">BIOS 355</span>
+          <span class="badge badge-open">Open Immunology</span>
+        </div>
         <div class="tool-header">
           <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="6" cy="6" r="3"></circle>
@@ -859,14 +935,18 @@
         </div>
         <div class="tool-tag"><strong>Best for:</strong> visualizing how cells, cytokines, and pathways connect</div>
         <p>
-          An interactive visual overview of the immune system connecting cells, genes, cytokines, PRRs, pathogens and more. It was designed as a tool to view how everything in immunology is interconnected.
+          An interactive visual overview of the immune system connecting cells, genes, cytokines, PRRs, pathogens and more. Standalone undergraduate module designed to show how everything in immunology is interconnected.
         </p>
         <a href="https://immunologymap.github.io/" target="_blank" rel="noopener" class="tool-link">Launch Immunology Map &rarr;</a>
       </div>
 
       <div class="tool-grid">
-        <div class="tool-card">
+        <div class="tool-card" data-courses="bios355 open">
           <div>
+            <div class="project-badges">
+              <span class="badge badge-bios355">BIOS 355</span>
+              <span class="badge badge-open">Open Immunology</span>
+            </div>
             <div class="tool-header">
               <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
@@ -879,8 +959,12 @@
           <a href="https://immunologymap.github.io/simulator/" target="_blank" rel="noopener" class="tool-link">Open Simulator &rarr;</a>
         </div>
 
-        <div class="tool-card">
+        <div class="tool-card" data-courses="bios355 open">
           <div>
+            <div class="project-badges">
+              <span class="badge badge-bios355">BIOS 355</span>
+              <span class="badge badge-open">Open Immunology</span>
+            </div>
             <div class="tool-header">
               <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
@@ -896,8 +980,12 @@
           <a href="https://immunologymap.github.io/casestudy/" target="_blank" rel="noopener" class="tool-link">Explore Case Studies &rarr;</a>
         </div>
 
-        <div class="tool-card">
+        <div class="tool-card" data-courses="bios355 open">
           <div>
+            <div class="project-badges">
+              <span class="badge badge-bios355">BIOS 355</span>
+              <span class="badge badge-open">Open Immunology</span>
+            </div>
             <div class="tool-header">
               <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -910,8 +998,12 @@
           <a href="https://immunologymap.github.io/immuneresponse/" target="_blank" rel="noopener" class="tool-link">Launch Explorer &rarr;</a>
         </div>
 
-        <div class="tool-card">
+        <!-- Example BIOS 355 Lecture-Specific Tool -->
+        <div class="tool-card" data-courses="bios355">
           <div>
+            <div class="project-badges">
+              <span class="badge badge-bios355">BIOS 355</span>
+            </div>
             <div class="tool-header">
               <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"></circle>
@@ -921,11 +1013,32 @@
               </svg>
               <h3>PRRs &amp; PAMPs Explorer</h3>
             </div>
+            <div class="tool-anchor">Pairs with Innate Immunity Lectures &bull; Post-Lecture Review</div>
             <div class="tool-tag"><strong>Best for:</strong> matching innate immune receptors with microbial ligands</div>
             <p>Interactive tool for practicing Pattern Recognition Receptors (PRRs), their cellular locations, and the Pathogen-Associated Molecular Patterns (PAMPs) they detect.</p>
           </div>
           <a href="https://bios355.github.io/PRRs-PAMPs/" target="_blank" rel="noopener" class="tool-link">Launch PRRs &amp; PAMPs &rarr;</a>
         </div>
+
+        <!-- TEMPLATE FOR BIOS 312 LAB TOOLS (Copy & uncomment as needed)
+        <div class="tool-card" data-courses="bios312">
+          <div>
+            <div class="project-badges">
+              <span class="badge badge-bios312">BIOS 312</span>
+            </div>
+            <div class="tool-header">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6M10 3v5l-4 7a3 3 0 0 0 2.6 4.5h6.8A3 3 0 0 0 18 15l-4-7V3"></path>
+              </svg>
+              <h3>[BIOS 312 Tool Title]</h3>
+            </div>
+            <div class="tool-anchor">Used in Lab [#]: [Lab Module Name]</div>
+            <div class="tool-tag"><strong>Best for:</strong> [concise lab use case]</div>
+            <p>[Short description of what the lab tool does.]</p>
+          </div>
+          <a href="[URL]" target="_blank" rel="noopener" class="tool-link">Launch Tool &rarr;</a>
+        </div>
+        -->
       </div>
     </section>    
   </main>
@@ -950,6 +1063,8 @@
   <script>
     const buttons = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.tab-panel');
+    const toolFilterBtns = document.querySelectorAll('.tool-filter-btn');
+    const filterableTools = document.querySelectorAll('#tools [data-courses]');
 
     function activateTab(tabId) {
       buttons.forEach(btn => {
@@ -962,10 +1077,45 @@
       });
     }
 
+    function filterTools(course) {
+      const targetCourse = course || 'all';
+      toolFilterBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.course === targetCourse);
+      });
+      filterableTools.forEach(item => {
+        const courses = (item.dataset.courses || '').split(/\s+/);
+        const isVisible = targetCourse === 'all' || courses.includes(targetCourse);
+        item.classList.toggle('is-hidden', !isVisible);
+      });
+    }
+
+    function applyHashState() {
+      const rawHash = window.location.hash.replace('#', '');
+      if (!rawHash) {
+        activateTab('home');
+        return;
+      }
+
+      const [tabPart, queryPart] = rawHash.split('?');
+      const tabId = tabPart || 'home';
+
+      if (document.getElementById(tabId)) {
+        activateTab(tabId);
+      }
+
+      if (tabId === 'tools') {
+        const params = new URLSearchParams(queryPart || '');
+        filterTools(params.get('course') || 'all');
+      }
+    }
+
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         const tabId = btn.dataset.tab;
         activateTab(tabId);
+        if (tabId === 'tools') {
+          filterTools('all');
+        }
         if (window.location.hash !== '#' + tabId) {
           history.pushState(null, '', '#' + tabId);
         }
@@ -973,18 +1123,21 @@
       });
     });
 
-    // Support direct links like yoursite.github.io/#publications
-    const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && document.getElementById(initialHash)) {
-      activateTab(initialHash);
-    // Support browser Back/Forward buttons
-    window.addEventListener('popstate', () => {
-      const hash = window.location.hash.replace('#', '') || 'home';
-      if (document.getElementById(hash)) {
-        activateTab(hash);
-      }
+    toolFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const course = btn.dataset.course;
+        filterTools(course);
+        const nextHash = course === 'all' ? '#tools' : `#tools?course=${course}`;
+        if (window.location.hash !== nextHash) {
+          history.pushState(null, '', nextHash);
+        }
+      });
     });
-    }
+
+    // Apply initial URL state & support browser Back/Forward buttons
+    applyHashState();
+    window.addEventListener('popstate', applyHashState);
+
     // Publications filter toggle (Selected vs. All)
     const pubFilterBtns = document.querySelectorAll('.pub-filter-btn');
     const pubList = document.querySelector('.pub-list');
