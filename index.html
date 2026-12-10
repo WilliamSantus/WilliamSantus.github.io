@@ -907,10 +907,9 @@
       </p>
 
       <div class="tool-filter-bar" role="group" aria-label="Filter interactive tools by course">
-        <button class="tool-filter-btn active" data-course="all">All Tools</button>
+        <button class="tool-filter-btn active" data-course="open">Immunology OER</button>
         <button class="tool-filter-btn" data-course="bios355">BIOS 355 Modules Topics</button>
         <button class="tool-filter-btn" data-course="bios312">BIOS 312 Modules Topics</button>
-        <button class="tool-filter-btn" data-course="open">Immunology OER</button>
       </div>
 
      <div class="tool-hub" data-courses="open">
@@ -999,27 +998,6 @@
             <div class="tool-header">
               <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"></circle>
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="3" x2="12" y2="7"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-              <h3>PRRs &amp; PAMPs Explorer</h3>
-            </div>
-            <div class="tool-anchor">Pairs with Innate Immunity Lectures &bull; Post-Lecture Review</div>
-            <div class="tool-tag"><strong>Best for:</strong> matching innate immune receptors with microbial ligands</div>
-            <p>Interactive tool for practicing Pattern Recognition Receptors (PRRs), their cellular locations, and the Pathogen-Associated Molecular Patterns (PAMPs) they detect.</p>
-          </div>
-          <a href="https://bios355.github.io/PRRs-PAMPs/" target="_blank" rel="noopener" class="tool-link">Launch PRRs &amp; PAMPs &rarr;</a>
-        </div>
-
-        <div class="tool-card" data-courses="bios355">
-          <div>
-            <div class="project-badges">
-              <span class="badge badge-bios355">BIOS 355</span>
-            </div>
-            <div class="tool-header">
-              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
                 <circle cx="10" cy="10" r="2.5"></circle>
                 <circle cx="15.5" cy="13.5" r="2"></circle>
                 <circle cx="10.5" cy="15.5" r="1.5"></circle>
@@ -1031,6 +1009,27 @@
             <p>Interactive module featuring a hematopoietic lineage explorer, circulating WBC abundance and cell atlas, phagocytosis/ROS and NETs simulators, and a practice quiz.</p>
           </div>
           <a href="https://bios355.github.io/innateimmunecells/" target="_blank" rel="noopener" class="tool-link">Launch Innate Immunity: Cells &rarr;</a>
+        </div>
+
+        <div class="tool-card" data-courses="bios355">
+          <div>
+            <div class="project-badges">
+              <span class="badge badge-bios355">BIOS 355</span>
+            </div>
+            <div class="tool-header">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="3" x2="12" y2="7"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <h3>PRRs &amp; PAMPs Explorer</h3>
+            </div>
+            <div class="tool-anchor">Pairs with Innate Immunity Lectures &bull; Post-Lecture Review</div>
+            <div class="tool-tag"><strong>Best for:</strong> matching innate immune receptors with microbial ligands</div>
+            <p>Interactive tool for practicing Pattern Recognition Receptors (PRRs), their cellular locations, and the Pathogen-Associated Molecular Patterns (PAMPs) they detect.</p>
+          </div>
+          <a href="https://bios355.github.io/PRRs-PAMPs/" target="_blank" rel="noopener" class="tool-link">Launch PRRs &amp; PAMPs &rarr;</a>
         </div>
 
         <div class="tool-card" data-courses="bios355">
@@ -1053,8 +1052,8 @@
               <h3>Cytokines Explorer</h3>
             </div>
             <div class="tool-anchor">Pairs with Immune Signaling Lectures &bull; Post-Lecture Review</div>
-            <div class="tool-tag"><strong>Best for:</strong> [matching cytokines with their producing cells, target cells, and immune functions]</div>
-            <p>[Interactive module for exploring key pro-inflammatory, anti-inflammatory, and effector cytokines, their signaling pathways, and roles in immunity.]</p>
+            <div class="tool-tag"><strong>Best for:</strong> matching cytokines with their producing cells, target cells, and immune functions</div>
+            <p>Interactive module for exploring key pro-inflammatory, anti-inflammatory, and effector cytokines, their signaling pathways, and roles in immunity.</p>
           </div>
           <a href="https://bios355.github.io/cytokines/" target="_blank" rel="noopener" class="tool-link">Launch Cytokines Explorer &rarr;</a>
         </div>
@@ -1117,7 +1116,7 @@
     }
 
     function filterTools(course) {
-      const targetCourse = course || 'all';
+      const targetCourse = course || 'open';
       toolFilterBtns.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.course === targetCourse);
       });
@@ -1144,7 +1143,7 @@
 
       if (tabId === 'tools') {
         const params = new URLSearchParams(queryPart || '');
-        filterTools(params.get('course') || 'all');
+        filterTools(params.get('course') || 'open');
       }
     }
 
@@ -1153,12 +1152,23 @@
         const tabId = btn.dataset.tab;
         activateTab(tabId);
         if (tabId === 'tools') {
-          filterTools('all');
+          filterTools('open');
         }
         if (window.location.hash !== '#' + tabId) {
           history.pushState(null, '', '#' + tabId);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    toolFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const course = btn.dataset.course;
+        filterTools(course);
+        const nextHash = course === 'open' ? '#tools' : `#tools?course=${course}`;
+        if (window.location.hash !== nextHash) {
+          history.pushState(null, '', nextHash);
+        }
       });
     });
 
