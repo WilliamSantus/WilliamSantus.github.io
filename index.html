@@ -293,6 +293,9 @@
       text-decoration: underline;
     }
 
+    .pub-journal {
+      font-weight: 700;
+    }
     .pub-controls {
       display: flex;
       flex-wrap: wrap;
@@ -1051,7 +1054,7 @@
             <div class="tool-tag"><strong>Best for:</strong> matching cytokines with their producing cells, target cells, and immune functions</div>
             <p>Interactive module for exploring key pro-inflammatory, anti-inflammatory, and effector cytokines, their signaling pathways, and roles in immunity.</p>
           </div>
-          <a href="https://bios355.github.io/cytokines/" target="_blank" rel="noopener" class="tool-link">Launch Cytokines Explorer &rarr;</a>
+          <a href="[https://bios355.github.io/cytokines/](https://bios355.github.io/cytokines/)" target="_blank" rel="noopener" class="tool-link">Launch Cytokines &amp; Inflammation &rarr;</a>
         </div>
 
         <!-- TEMPLATE FOR BIOS 312 LAB TOOLS (Copy & uncomment as needed)
@@ -1158,26 +1161,15 @@
     });
 
     toolFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const course = btn.dataset.course;
-        filterTools(course);
-        const nextHash = course === 'open' ? '#tools' : `#tools?course=${course}`;
-        if (window.location.hash !== nextHash) {
-          history.pushState(null, '', nextHash);
-        }
-      });
-    });
-
-    toolFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const course = btn.dataset.course;
-        filterTools(course);
-        const nextHash = course === 'all' ? '#tools' : `#tools?course=${course}`;
-        if (window.location.hash !== nextHash) {
-          history.pushState(null, '', nextHash);
-        }
-      });
-    });
+  btn.addEventListener('click', () => {
+    const course = btn.dataset.course;
+    filterTools(course);
+    const nextHash = course === 'open' ? '#tools' : `#tools?course=${course}`;
+    if (window.location.hash !== nextHash) {
+      history.pushState(null, '', nextHash);
+    }
+  });
+});
 
     // Apply initial URL state & support browser Back/Forward buttons
     applyHashState();
