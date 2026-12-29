@@ -128,8 +128,60 @@
 
     /* Home / Bio Layout */
     .profile-grid {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .about-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--uic-navy);
+      border-radius: 6px;
+      padding: 1.15rem 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 30, 98, 0.08);
+      border-left-color: var(--uic-red);
+    }
+
+    .about-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+      color: var(--uic-navy);
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .about-list li {
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .about-role {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .about-sub {
       display: block;
-      width: 100%;
+      font-size: 0.86rem;
+      color: var(--text-muted);
     }
 
     .profile-photo {
@@ -636,7 +688,7 @@
     /* Mobile Adjustments */
     @media (max-width: 650px) {
       .profile-grid {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         text-align: center;
       }
       .profile-photo {
@@ -675,11 +727,91 @@
         <img src="profile.jpg" alt="William Santus" class="profile-photo" onerror="this.style.display='none'" />
         <div>
           <h2>About Me</h2>
-          <p>
-            I am a Clinical Assistant Professor at the University of Illinois Chicago (UIC), 
-            which means that my role is teaching rather than conducting research. I am currently coordinating the 
-            Cell Biology Laboratory course (BIOS 312), and I am teaching the Immunology lecture course (BIOS 355).
+          <p style="margin-bottom: 0;">
+            I am a Clinical Assistant Professor in the Department of Biological Sciences at the University of Illinois Chicago (UIC), where my work centers on undergraduate instruction, curriculum design, and mentorship. I currently coordinate the Cell Biology Laboratory (BIOS 312), teach Immunology (BIOS 355), and develop Open Educational Resources (OERs) to help students build mechanistic intuition in immunology.
           </p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <!-- Box 1: Education -->
+        <div class="about-card">
+          <h3>Education</h3>
+          <ul class="about-list">
+            <li>
+              <span class="about-role">Ph.D. in Translational and Molecular Medicine</span>
+              <span class="about-sub">University of Milano-Bicocca, Milan, Italy &bull; 2018</span>
+            </li>
+            <li>
+              <span class="about-role">Master&rsquo;s Degree in Biology</span>
+              <span class="about-sub">University of Milano-Bicocca, Milan, Italy &bull; 2014</span>
+            </li>
+            <li>
+              <span class="about-role">Bachelor&rsquo;s Degree in Biotechnology</span>
+              <span class="about-sub">University of Milano-Bicocca, Milan, Italy &bull; 2012</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Box 2: Academic Appointments -->
+        <div class="about-card">
+          <h3>Academic Appointments</h3>
+          <ul class="about-list">
+            <li>
+              <span class="about-role">Clinical Assistant Professor</span>
+              <span class="about-sub">Dept. of Biological Sciences, UIC &bull; 2024 &ndash; Present</span>
+            </li>
+            <li>
+              <span class="about-role">Assistant Professor</span>
+              <span class="about-sub">Biological Sciences, Saint Xavier University &bull; 2022 &ndash; 2024</span>
+            </li>
+            <li>
+              <span class="about-role">Postdoctoral Research Associate</span>
+              <span class="about-sub">Dept. of Microbiology &amp; Immunology, UIC &bull; 2018 &ndash; 2022</span>
+            </li>
+            <li>
+              <span class="about-role">Adjunct Instructor</span>
+              <span class="about-sub">Dept. of Biotechnologies &amp; Biosciences, Univ. of Milano-Bicocca &bull; 2018</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Box 3: Leadership & Academic Service -->
+        <div class="about-card">
+          <h3>Leadership &amp; Service</h3>
+          <ul class="about-list">
+            <li>
+              <span class="about-role">Founder &amp; Editor-in-Chief</span>
+              <span class="about-sub"><em>FIRE: UIC Undergraduate Research Journal</em></span>
+            </li>
+            <li>
+              <span class="about-role">UIC Governance &amp; Mentorship</span>
+              <span class="about-sub">LAS Senator (UIC Senate), Honors College Faculty Fellow, &amp; Dept. Faculty Advisory Committee</span>
+            </li>
+            <li>
+              <span class="about-role">Curriculum &amp; Science Education</span>
+              <span class="about-sub">UIC Representative, Illinois Articulation Initiative (IAI) Biology Panel; ImmunoReach Member</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Box 4: Outreach & Personal Interests -->
+        <div class="about-card">
+          <h3>Outreach &amp; Beyond the Lab</h3>
+          <ul class="about-list">
+            <li>
+              <span class="about-role">K&ndash;8 Science Outreach</span>
+              <span class="about-sub">Contributor to <em>Dear Scientist</em>, connecting Italian scientists abroad with classrooms in Italy</span>
+            </li>
+            <li>
+              <span class="about-role">Nature &amp; Wildlife Photography</span>
+              <span class="about-sub">Featured in <em>National Geographic YourShot</em>, <em>BBC Earth</em>, <em>Chicago Magazine</em>, and <em>Midwest Living</em></span>
+            </li>
+            <li>
+              <span class="about-role">Outdoors &amp; Languages</span>
+              <span class="about-sub">Raised near the Italian Alps with a lifelong love for hiking; fluent in Italian and English</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
